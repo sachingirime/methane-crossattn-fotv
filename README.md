@@ -84,7 +84,7 @@ This repository holds the evaluation notebook linked in the paper and the update
 pip install -r requirements.txt
 ```
 
-1. Download the [STARCOP dataset](https://zenodo.org/records/7863343) (`STARCOP_test/` and `test.csv`). Replace `/path/to/starcop` in the notebooks with your local path.
+1. Download the [STARCOP dataset](https://zenodo.org/records/7863343) (`STARCOP_test/` and `test.csv`). In `multimodal_eval.ipynb`, point `TEST_ROOTS` and `TEST_CSV_PATH` in each cell's `Config` to your copy; the notebook uses `/hdd/starcop`. In `ime_quantification.ipynb`, replace `/path/to/starcop`.
 2. Download the checkpoints from [Kaggle Models](https://www.kaggle.com/models/sachingiri348/multi-modal-methane-detection) and place them next to the notebooks:
    - `multimodal_fotv_a_1.2_w_0.05_generator_optimized_v2.pth` for Multi-Mod. (Full)
    - `multimodal_generator_optimized_v2.pth` for Multi-Mod. (w/o FOTV)
@@ -92,14 +92,14 @@ pip install -r requirements.txt
 
 | Notebook | Output |
 |---|---|
-| [`multimodal_evaluation.ipynb`](multimodal_evaluation.ipynb) ([Colab](https://colab.research.google.com/drive/1-SZ2-53LfJfedA0llUpzET4QVIcKc1zn?usp=sharing)) | Table 2 rows for both multi-modal models, GFLOPs and parameter count, side-by-side plume maps |
+| [`multimodal_eval.ipynb`](multimodal_eval.ipynb) ([Colab](https://colab.research.google.com/drive/1-SZ2-53LfJfedA0llUpzET4QVIcKc1zn?usp=sharing)) | Table 2 rows for both multi-modal models, GFLOPs and parameter count, side-by-side plume maps |
 | [`ime_quantification.ipynb`](ime_quantification.ipynb) | Quantification table and figure above |
 
 `data/era5_test_tiles_wind.csv` holds the ERA5 10 m wind (u, v, speed, direction) for each of the 342 test tiles. Each value is interpolated in time to the flight overpass from hourly ERA5 reanalysis (Hersbach *et al.*, 2020; Copernicus Climate Change Service).
 
 ## Notes on reproducing
 
-- We re-ran `multimodal_evaluation.ipynb` on the released checkpoints, and both multi-modal rows of Table 2 reproduce exactly.
+- We re-ran `multimodal_eval.ipynb` on the released checkpoints, and both multi-modal rows of Table 2 reproduce exactly.
 - **F1s / F1w are detection rates.** The paper's caption calls them tile-level F1. The code reports the fraction of plume tiles with more than 10 predicted pixels and at least 1 pixel of overlap with the label.
 - **Checkpoint selection.** Both checkpoints were saved at the epoch with the highest IoU on the STARCOP test split (epoch 59 without FOTV, epoch 49 for the full model). STARCOP has no separate validation split.
 - **Parameter count.** The paper's 1.58M parameters count all three training networks: generator 1,405,697, background estimators 6,604, discriminator 166,625. Inference uses only the generator, which has 1.41M parameters.
