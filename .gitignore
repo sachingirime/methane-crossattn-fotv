@@ -1,0 +1,7 @@
+# checkpoints (download from Kaggle) and notebook outputs
+*.pth
+emission_results_multimodal/
+__pycache__/
+.ipynb_checkpoints/
+*.png
+!assets/*.png

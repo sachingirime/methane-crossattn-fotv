@@ -1,0 +1,9 @@
+torch>=2.1
+numpy
+pandas
+rasterio
+matplotlib
+seaborn
+scikit-learn
+scipy
+tqdm

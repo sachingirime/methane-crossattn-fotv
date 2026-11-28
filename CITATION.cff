@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Multi-Modal Methane Detection and Quantification via Cross-attention Fusion and Physics-Informed Fractional-Order Adversarial Learning"
+authors:
+  - family-names: Giri
+    given-names: Sachin
+  - family-names: Chen
+    given-names: YangQuan
+url: "https://skoge.folk.ntnu.no/prost/proceedings/ifac2026_IFACWC26_preprints/files/3155.pdf"
+preferred-citation:
+  type: conference-paper
+  title: "Multi-Modal Methane Detection and Quantification via Cross-attention Fusion and Physics-Informed Fractional-Order Adversarial Learning"
+  authors:
+    - family-names: Giri
+      given-names: Sachin
+    - family-names: Chen
+      given-names: YangQuan
+  collection-title: "Preprints of the 23rd IFAC World Congress"
+  conference:
+    name: "23rd IFAC World Congress"
+    city: Busan
+    country: KR
+  start: 8928
+  end: 8933
+  year: 2026
+  url: "https://skoge.folk.ntnu.no/prost/proceedings/ifac2026_IFACWC26_preprints/files/3155.pdf"
